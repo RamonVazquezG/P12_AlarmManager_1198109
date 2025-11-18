@@ -11,7 +11,7 @@ import androidx.core.app.NotificationCompat;
 public class AlarmReceiver extends BroadcastReceiver {
 
     private static final int NOTIFICATION_ID = 0;
-
+    private static final String PRIMARY_CHANNEL_ID = "primary_notification_channel"; // Nuevo ID de canal
 
     public AlarmReceiver() {
     }
@@ -24,10 +24,12 @@ public class AlarmReceiver extends BroadcastReceiver {
         //Create the content intent for the notification, which launches this activity
         Intent contentIntent = new Intent(context, MainActivity.class);
         PendingIntent contentPendingIntent = PendingIntent.getActivity
-                (context, NOTIFICATION_ID, contentIntent, PendingIntent.FLAG_UPDATE_CURRENT);
+                (context, NOTIFICATION_ID, contentIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE); // Añadir FLAG_IMMUTABLE es necesario para API 23+
 
         //Build the notification
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(context)
+        // === MODIFICACIÓN: Añadir el ID del canal ===
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, PRIMARY_CHANNEL_ID)
+                // ===========================================
                 .setSmallIcon(R.drawable.ic_stand_up)
                 .setContentTitle(context.getString(R.string.notification_title))
                 .setContentText(context.getString(R.string.notification_text))
